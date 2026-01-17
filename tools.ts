@@ -1,5 +1,5 @@
 import { tool } from "@langchain/core/tools";
-import { vectorStore } from "./indexDocs";
+import { vectorStore } from "./vectorStore";
 
 export const getOffers = tool(() => {
     return JSON.stringify([
