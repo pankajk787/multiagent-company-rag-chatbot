@@ -2,7 +2,7 @@ import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 import { vectorStore } from "./vectorStore";
 
-export async function indexTheDocument(filePath: string) {
+async function indexTheDocument(filePath: string) {
   const loader = new PDFLoader(filePath, { splitPages: false });
   const docs = await loader.load() as { pageContent: string, metadata: any }[];
 
@@ -29,4 +29,4 @@ export async function indexTheDocument(filePath: string) {
   console.log("ADD TO VECTOR STORE COMPLETE✅"); 
 }
 
-// indexTheDocument("./my-company-knowledge-base.pdf")
+indexTheDocument("./my-company-knowledge-base.pdf")
